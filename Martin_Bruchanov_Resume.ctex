@@ -93,8 +93,9 @@
 Experienced Site Reliability Engineer with 20+ years in Linux and UNIX system
 development and administration for critical environments. Proven track record
 in cloud systems, architecture, cybersecurity, and DevOps leadership. Skilled
-in managing highly available infrastructure and orchestrating cloud
-environments.
+in managing highly available infrastructure, orchestrating cloud environments,
+and experienced across diverse SRE domains including infrastructure, production
+environments, development platforms, and observability.
 
 %\vskip -35mm
 
@@ -111,7 +112,7 @@ environments.
 \item {\bf Containerization & Virtualization:} Docker, Kubernetes, AWS ECS, Nomad, VMware, VirtualBox
 \item {\bf Monitoring & Logging:} CloudWatch, ELK stack, Datadog, PaperTrail, collectd, InfluxDB, Grafana, Splunk Signalfx
 \item {\bf Database services:} PostgreSQL, MySQL, MongoDB, Oracle, Elastic Cloud, Amazon Redshift
-\item {\bf Data analytics:} BigQuery, Elasticsearch, Snowflake
+\item {\bf Data analytics:} BigQuery, Elasticsearch, Snowflake, Databricks
 \item {\bf Security:} SELinux, Metasploit, Nessus; HIPPA, PCI compliance
 \item {\bf Build tools:} Maven, Jenkins, Makefile, cmake, RPM packaging; GitHub Actions
 \item {\bf Version control:} git, Perforce, CVS, GitHub, Bitbucket, JIRA
@@ -119,7 +120,7 @@ environments.
 \item {\bf Troubleshooting:}  tcpdump, nmap, netcat, WireShark; gdb, strace
 %\item {\bf Graphics and typesetting:} GIMP, Inkscape, \CONTEXT{}, \LaTeX{}, \MetaPost{}, \MetaFun{}
 %\item {\bf Web frontend:} HTML5, CSS3, PHP, JavaScript (basic)
-%\item {\bf Data representation and APIs:} XML, JSON, YAML; REST, SOAP
+
 \stopitemize
 
 %\vskip -5mm
@@ -139,9 +140,23 @@ environments.
     \stopcombination
 }
 
-\Employment{Cisco Systems Inc. -- Remote}
+\Employment{Alpiq AG -- Remote Contract (Prague, Czech Republic)}
+    {Senior Cloud Ops and Automation Engineer}
+    {05/2026~-- present}
+
+\placefigure[right,none]{none}{\externalfigure[logos/alpiq-logo-vector.svg][width=3cm]}
+
+\startitemize
+\item Orchestrate AWS infrastructure using Terraform
+\item Implementing Datadog observability
+\item Migration of on-premise virtualized applications to AWS cloud
+\stopitemize
+
+\blank
+
+\Employment{Cisco Systems Inc. -- Remote (Halifax, Nova Scotia)}
     {Senior Site Reliability Engineer (Cisco XDR)}
-    {07/2021~-- present}
+    {07/2021~-- 03/2026}
 
 \placefigure[right,none]{none}{\externalfigure[logos/cisco.pdf][width=3cm]}
 
@@ -151,10 +166,10 @@ environments.
 \item Orchestrate AWS infrastructure using Hashicorp stack (Packer,\,Terraform,\,Nomad,\,Consul,\,Vault) and Kubernetes
 \item ElasticSearch SME, cluster architecture, design, migration to Elastic Cloud and administration
 \item Bash and Python expert specializing in parallel processing to optimize performance and efficiency in large-scale computing tasks
-\item Develop automated deployment of Splunk O11y detectors
-\item Develop data pipeline for Cisco APIs, facilitating cross-functional collaboration
+\item Develop automated deployment of Datadog alerts and Splunk O11y detectors
+\item Develop data pipelines for Cisco APIs, facilitating cross-functional collaboration
 \item Systems engineering of Ubuntu distribution for integration with Cisco networking products
-\item Administration of Amazon Redshift and AWS lambdas for data imports
+\item Administration of Amazon Redshift cluster and AWS lambdas, SQS for data imports
 \item Support day-to-day operations for Linux and AWS cloud environment, participating in on-call rotation
 \item Mentore and supervise individual team members
 \stopitemize
@@ -360,7 +375,7 @@ ham radio and Meteosat reception
 
 \startitemize
     \item Czech, native language
-    \item English, full professional proficiency (IELTS overal band score 7.0)
+    \item English, full professional proficiency % (IELTS overal band score 7.0)
 \stopitemize
 
 \stoptext
