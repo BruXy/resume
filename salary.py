@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""
+"""Convert a salary between currencies and pay periods.
 
 Usage:
-   salary.py [mon|year|hou] [cad|usd|eur|gbp|chf] <amount>
+   salary.py [mon|year|hou|md] [cad|usd|eur|gbp|chf] <amount>
 
+Defaults: yearly, EUR. Aliases: yr=year, hr=hou, day=md.
 """
 
 import sys
@@ -24,12 +25,24 @@ CURRENCY = 'EUR'
 AMOUNT = 0
 HOURLY_RATE = 0
 
+API_URL = 'https://open.er-api.com/v6/latest/CZK'
+REQUEST_TIMEOUT = 5  # seconds
+
 
 def get_exchange_rate():
-    data = requests.get('https://open.er-api.com/v6/latest/CZK').json()
+    try:
+        response = requests.get(API_URL, timeout=REQUEST_TIMEOUT)
+        response.raise_for_status()
+    except requests.RequestException as e:
+        print(f'Cannot get exchange rates: {e}', file=sys.stderr)
+        sys.exit(1)
+
+    data = response.json()
+
     for currency in CURRENCY_LIST:
         key = currency + 'CZK'
         exchange_rate[key] = 1 / data['rates'][currency]
+
     if DEBUG:
         print('Exchange rate: ', exchange_rate)
 
@@ -55,29 +68,15 @@ def detect_type():
 
 
 def detect_currency():
-    for i in sys.argv:
-        print(f'Detecting currency from {i}') if DEBUG else None
-        if i.startswith('cad'):
-            CURRENCY = 'CAD'
-            break
-        elif i.startswith('usd'):
-            CURRENCY = 'USD'
-            break
-        elif i.startswith('eur'):
-            CURRENCY = 'EUR'
-            break
-        elif i.startswith('gbp'):
-            CURRENCY = 'GBP'
-            break
-        elif i.startswith('czk'):
-            CURRENCY = 'CZK'
-            break
-        elif i.startswith('chf'):
-            CURRENCY = 'CHF'
-            break
+    for arg in sys.argv:
+        if DEBUG:
+            print(f'Detecting currency from {arg}')
+        code = arg[:3].upper()
+        if code in CURRENCY_LIST:
+            sys.argv.remove(arg)
+            return code
 
-    sys.argv.remove(i)
-    return CURRENCY
+    return CURRENCY  # module default ('EUR') when none was given
 
 
 def currency_to_czk(amount, currency):
@@ -147,8 +146,8 @@ HOURLY_RATE = calculate_hourly_czk(currency_to_czk(AMOUNT, CURRENCY))
 if DEBUG:
     print(f'Detected type: {TYPE}')
     print(f'Detected currency: {CURRENCY}')
-    print(f'Currency in CZK: ', currency_to_czk(AMOUNT, CURRENCY))
-    print(f'Hourly rate in CZK: ', HOURLY_RATE)
+    print('Currency in CZK: ', currency_to_czk(AMOUNT, CURRENCY))
+    print('Hourly rate in CZK: ', HOURLY_RATE)
 
     calculate("Yearly salary", lambda rate: HOURLY_RATE * 8 * 5 * 4 * 12 / rate)
     calculate("Monthly salary", lambda rate: HOURLY_RATE * 8 * 5 * 4 / rate)
