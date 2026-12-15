@@ -2,31 +2,36 @@
 """
 
 Usage:
-   salary.py [mon|year|hou] [cad|usd|eur|gbp] <amount>
+   salary.py [mon|year|hou] [cad|usd|eur|gbp|chf] <amount>
 
 """
 
 import sys
 import re
 import os
+import requests
 
 from rich.table import Table
 from rich.console import Console
 
 DEBUG = os.getenv('DEBUG', '0') == '1'
+CURRENCY_LIST = ['CAD', 'USD', 'EUR', 'GBP', 'CZK', 'CHF']
 
-exchange_rate = {
-    'CADCZK': 15.01,
-    'USDCZK': 20.83,
-    'EURCZK': 24.25,
-    'GBPCZK': 27.98,
-    'CZKCZK': 1.0
-}
+exchange_rate = {}
 
 TYPE = 'yearly'
 CURRENCY = 'EUR'
 AMOUNT = 0
 HOURLY_RATE = 0
+
+
+def get_exchange_rate():
+    data = requests.get('https://open.er-api.com/v6/latest/CZK').json()
+    for currency in CURRENCY_LIST:
+        key = currency + 'CZK'
+        exchange_rate[key] = 1 / data['rates'][currency]
+    if DEBUG:
+        print('Exchange rate: ', exchange_rate)
 
 
 def detect_type():
@@ -51,6 +56,7 @@ def detect_type():
 
 def detect_currency():
     for i in sys.argv:
+        print(f'Detecting currency from {i}') if DEBUG else None
         if i.startswith('cad'):
             CURRENCY = 'CAD'
             break
@@ -65,6 +71,9 @@ def detect_currency():
             break
         elif i.startswith('czk'):
             CURRENCY = 'CZK'
+            break
+        elif i.startswith('chf'):
+            CURRENCY = 'CHF'
             break
 
     sys.argv.remove(i)
@@ -118,11 +127,14 @@ def calculate(label, formula):
 sys.argv.pop(0)  # remove script name
 # Convert all sys.arv to lower case
 sys.argv = [arg.lower() for arg in sys.argv]
+if DEBUG:
+    print(f'CLI arguments to process: {sys.argv}')
 
 if '-h' in sys.argv or '--help' in sys.argv:
     print(__doc__)
     sys.exit(0)
 
+get_exchange_rate()
 TYPE = detect_type()
 CURRENCY = detect_currency()
 AMOUNT = detect_amount()
@@ -156,7 +168,7 @@ table.add_column("Man Day", justify="right")
 table.add_column("Monthly", justify="right")
 table.add_column("Yearly", justify="right")
 
-for currency in ["CZK", "CAD", "USD", "EUR", "GBP"]:
+for currency in CURRENCY_LIST:
     table.add_row(
         currency,
         f"{HOURLY_RATE / exchange_rate[currency + 'CZK']:.2f}",
